@@ -185,7 +185,7 @@
  *           （15 条 mp3，-10% 语速），失败回退系统语音；首页卡片同色。
  *           附「在抖音里看」兜底链接；看原声期间暂停自动跳题，已答题关闭后 1.6s 继续。
  */
-var CACHE = 'xnly-v109' // 20261130 puzzles.js +2; // v108: legend2048.html（5×5 点击+1／3 个相连才合并／5 点生命）
+var CACHE = 'xnly-v110' // 20261130 经典长对话听力（100 段/300 题 + 双音色音频）; // v109: puzzles.js +2
 
 var PRECACHE = [
   './',
@@ -211,6 +211,7 @@ var PRECACHE = [
   'games/english-listening.html',
   'games/english-douyin.html',
   'games/english-pep.html',
+  'games/english-long-dialogue.html',
   'games/find-diff.html',
   'games/beat-clock.html',
   'games/picture-sentence.html',
