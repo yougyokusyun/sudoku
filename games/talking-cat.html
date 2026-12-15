@@ -251,6 +251,13 @@ button{font-family:inherit}
   .ball{width:46px;height:46px;right:7%}
   .foodTray button{width:64px;height:64px;font-size:36px}
 }
+@media (max-width:520px) and (orientation:portrait){
+  .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .actBtn.mic{grid-column:1/-1;max-width:none;min-height:62px;flex-direction:row;gap:10px;border-radius:20px}
+  .actBtn.mic .ic{font-size:32px}
+  .actBtn.mic small{font-size:16px;letter-spacing:1px}
+  .actBtn:not(.mic){min-height:70px}
+}
 @media (max-height:520px){
   body{gap:5px;padding-bottom:6px}
   .actBtn{min-height:56px;border-radius:17px;flex-direction:row;gap:6px}
