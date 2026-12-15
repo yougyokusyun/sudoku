@@ -185,7 +185,7 @@
  *           （15 条 mp3，-10% 语速），失败回退系统语音；首页卡片同色。
  *           附「在抖音里看」兜底链接；看原声期间暂停自动跳题，已答题关闭后 1.6s 继续。
  */
-var CACHE = 'xnly-v120' // 2026-12-09: 题库 D级104/105 // 20261130 经典长对话听力（100 段/300 题 + 双音色音频）; // v109: puzzles.js +2
+var CACHE = 'xnly-v121' // v121: 新增幼儿「会说话的小猫」——本地录音变声复读、触摸/喂食/洗澡/玩球/睡觉、家长时长锁与无广告短语学舌；新增专用图标 // 2026-12-09: 题库 D级104/105 // 20261130 经典长对话听力（100 段/300 题 + 双音色音频）; // v109: puzzles.js +2
 
 var PRECACHE = [
   './',
@@ -194,6 +194,7 @@ var PRECACHE = [
   'games/legend2048.html',
   'games/animal-chess.html',
   'games/animal-feed.html',
+  'games/talking-cat.html',
   'games/animals-learn.html',
   'games/animals-mom.html',
   'games/big-small.html',
@@ -231,6 +232,10 @@ var PRECACHE = [
   'games/img/icon-180.png',
   'games/img/icon-192.png',
   'games/img/icon-512.png',
+  'games/img/talking-cat-icon.svg',
+  'games/img/talking-cat-180.png',
+  'games/img/talking-cat-192.png',
+  'games/img/talking-cat-512.png',
   'games/klondike.html',
   'games/links.html',
   'games/logic-clues.html',

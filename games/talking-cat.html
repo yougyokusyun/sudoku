@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>会说话的小猫 · 小脑袋乐园</title>
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#79b8ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="小脑袋乐园">
+<link rel="apple-touch-icon" href="img/talking-cat-180.png">
+<link rel="icon" type="image/svg+xml" href="img/talking-cat-icon.svg">
+<link rel="icon" type="image/png" href="img/talking-cat-192.png">
+<style>
+:root{
+  --ink:#29445e; --muted:#71879c; --blue:#5aa9ef; --pink:#ff7fa8;
+  --sun:#ffc94d; --green:#43c585; --dock:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:'PingFang SC','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+  color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  background:linear-gradient(180deg,#dff3ff 0%,#f7fbff 58%,#fff5e8 100%);
+  display:flex;flex-direction:column;gap:8px;
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));
+}
+button{font-family:inherit}
+[hidden]{display:none!important}
+
+/* ---------- 小屋舞台 ---------- */
+.stage{
+  position:relative;flex:1 1 auto;min-height:0;width:100%;max-width:1040px;margin:0 auto;
+  border-radius:30px;overflow:hidden;isolation:isolate;
+  border:3px solid rgba(255,255,255,.9);
+  box-shadow:0 16px 38px rgba(48,91,133,.16),inset 0 0 0 2px rgba(83,142,190,.06);
+  background:
+    radial-gradient(circle at 78% 16%,rgba(255,255,255,.9) 0 5%,transparent 5.4%),
+    linear-gradient(180deg,#cfeeff 0%,#e9f7ff 56%,#fff1da 56.2%,#ffe6c4 100%);
+}
+.stage::before{ /* 墙纸小波点 */
+  content:'';position:absolute;inset:0 0 44%;z-index:-1;opacity:.34;
+  background-image:radial-gradient(rgba(86,157,205,.28) 2.4px,transparent 2.8px);
+  background-size:34px 34px;
+}
+.stage::after{ /* 地板 */
+  content:'';position:absolute;left:0;right:0;bottom:0;height:27%;z-index:-1;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 118px,rgba(183,126,70,.13) 119px 121px),
+    linear-gradient(180deg,#ffe9c9,#f7d3a7);
+  border-top:5px solid rgba(222,172,111,.35);
+}
+.window{
+  position:absolute;left:5%;top:9%;width:min(21%,190px);aspect-ratio:1.18/1;
+  border:8px solid #fff;border-radius:22px;background:linear-gradient(180deg,#8fdcff,#d9f5ff);
+  box-shadow:0 8px 18px rgba(70,122,160,.13),inset 0 0 0 2px #d8eaf5;overflow:hidden;z-index:0;
+}
+.window::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff;z-index:2}
+.window::after{content:'';position:absolute;left:0;right:0;top:52%;height:6px;background:#fff;z-index:2}
+.cloud{position:absolute;width:42%;height:20%;border-radius:999px;background:#fff;opacity:.9;animation:cloudMove 16s ease-in-out infinite alternate}
+.cloud.c1{left:12%;top:20%}.cloud.c2{right:8%;top:54%;transform:scale(.72);animation-delay:-6s}
+@keyframes cloudMove{from{translate:-5px 0}to{translate:12px 0}}
+.sun{position:absolute;right:9%;top:8%;width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff7b0,#ffd34f);box-shadow:0 0 0 12px rgba(255,215,83,.18),0 0 34px rgba(255,201,77,.45)}
+.picture{
+  position:absolute;right:7%;top:25%;width:82px;height:68px;border-radius:12px;border:6px solid #fff;
+  background:linear-gradient(160deg,#b8efcf,#6dc9a0);box-shadow:0 6px 14px rgba(70,100,120,.12);
+  transform:rotate(3deg);z-index:0;
+}
+.picture::before{content:'🌻';position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.plant{position:absolute;left:4%;bottom:15%;font-size:clamp(44px,7vw,76px);z-index:1;filter:drop-shadow(0 7px 5px rgba(120,83,45,.15));transform-origin:50% 100%;animation:plantSway 5s ease-in-out infinite}
+@keyframes plantSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+.rug{position:absolute;left:50%;bottom:1%;width:min(58%,520px);height:15%;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse at center,#ffd6df 0 46%,#ffb9ca 47% 68%,rgba(255,185,202,.35) 69% 100%);z-index:0}
+.ball{position:absolute;right:12%;bottom:12%;width:58px;height:58px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 32% 28%,#fff 0 12%,transparent 13%),conic-gradient(#ff7c9c 0 25%,#ffd15c 0 50%,#69c7ff 0 75%,#ff7c9c 0);
+  border:3px solid rgba(255,255,255,.85);box-shadow:0 7px 10px rgba(112,73,40,.18);cursor:pointer;
+  transition:transform .2s}
+.ball:active{transform:scale(.9)}
+.ball.rolling{animation:ballRoll 1.15s ease-in-out}
+@keyframes ballRoll{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(-150px,-26px) rotate(-260deg)}65%{transform:translate(-70px,4px) rotate(-430deg)}100%{transform:translate(0,0) rotate(-720deg)}}
+
+/* ---------- 小猫 ---------- */
+.catArea{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.5%}
+#catSvg{height:96%;max-height:560px;width:auto;max-width:92%;overflow:visible;
+  filter:drop-shadow(0 14px 12px rgba(62,83,105,.18));cursor:pointer;touch-action:manipulation}
+#catRig{transform-origin:50% 92%;animation:breathe 3.4s ease-in-out infinite}
+#headGroup{transform-origin:50% 88%;animation:headIdle 6s ease-in-out infinite}
+#tail{transform-box:fill-box;transform-origin:12% 88%;animation:tailWag 2.8s ease-in-out infinite}
+#pupilL,#pupilR{transition:transform .12s ease-out}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+.mouthOpen{opacity:0}
+.whisker{animation:whisker 4.6s ease-in-out infinite}
+.whisker.w2{animation-delay:-1.4s}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.018) translateY(-2px)}}
+@keyframes headIdle{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-2.2deg)}96%{transform:rotate(1.6deg)}}
+@keyframes tailWag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(13deg)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%,96%{transform:scaleY(.06)}}
+@keyframes whisker{0%,100%{transform:translateX(0)}50%{transform:translateX(1.5px)}}
+#catSvg.talking .mouthClosed{opacity:0}
+#catSvg.talking .mouthOpen{opacity:1;transform-box:fill-box;transform-origin:50% 0;animation:talkMouth .14s ease-in-out infinite alternate}
+@keyframes talkMouth{from{transform:scaleY(.45)}to{transform:scaleY(1.12)}}
+#catSvg.eating .mouthClosed{opacity:0}
+#catSvg.eating .mouthOpen{opacity:1;transform-box:fill-box;transform-origin:50% 0;animation:chew .22s ease-in-out 6}
+@keyframes chew{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1.05)}}
+#catSvg.happy #headGroup{animation:happyHead .65s ease}
+@keyframes happyHead{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-5deg) translateY(-8px)}65%{transform:rotate(4deg) translateY(-3px)}}
+#catSvg.jump{animation:catJump .62s cubic-bezier(.28,.8,.36,1)}
+@keyframes catJump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-34px) scale(.98,1.04)}55%{transform:translateY(0) scale(1.04,.95)}75%{transform:translateY(-8px) scale(1,1.02)}}
+#catSvg.pounce{animation:pounce 1.1s ease-in-out}
+@keyframes pounce{0%,100%{transform:translateX(0) translateY(0) rotate(0)}35%{transform:translateX(-70px) translateY(-18px) rotate(-5deg)}60%{transform:translateX(-92px) translateY(0) rotate(3deg)}}
+#catSvg.shake{animation:wetShake .55s ease}
+@keyframes wetShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg) translateX(-5px)}40%{transform:rotate(5deg) translateX(5px)}60%{transform:rotate(-4deg) translateX(-3px)}80%{transform:rotate(3deg)}}
+#catSvg.giggle #catRig{animation:giggle .5s ease 2}
+@keyframes giggle{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7px) rotate(-2deg)}75%{transform:translateY(-3px) rotate(2deg)}}
+#catSvg.wave #pawR{transform-box:fill-box;transform-origin:20% 90%;animation:wavePaw .7s ease 2}
+@keyframes wavePaw{0%,100%{transform:rotate(0)}35%{transform:rotate(-28deg) translateY(-8px)}70%{transform:rotate(18deg)}}
+#catSvg.sleeping .eyes{animation:none;transform:scaleY(.055)}
+#catSvg.sleeping #headGroup{transform:rotate(7deg) translateY(8px)}
+#catSvg.sleeping #tail{animation-duration:6s}
+.stage.night{background:linear-gradient(180deg,#263d68 0%,#405b88 58%,#7b7594 100%)}
+.stage.night::before{background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.4px)}
+.stage.night::after{background:linear-gradient(180deg,#8b768f,#665873);border-color:rgba(255,255,255,.12)}
+.stage.night .window{background:linear-gradient(180deg,#182c50,#405b88)}
+.stage.night .window .cloud{opacity:.15}
+.stage.night .sun{background:#f4f1dc;box-shadow:0 0 0 12px rgba(244,241,220,.1)}
+.stage.night .picture,.stage.night .plant,.stage.night .ball,.stage.night .rug{filter:brightness(.65) saturate(.8)}
+.stage.night #catSvg{filter:brightness(.82) drop-shadow(0 14px 12px rgba(20,25,45,.3))}
+.stage.night .roomShade{opacity:.18}
+.roomShade{position:absolute;inset:0;background:#17233d;opacity:0;transition:opacity .6s;z-index:2;pointer-events:none}
+
+/* 对话气泡：不依赖文字，主要用表情和声波 */
+.bubble{
+  position:absolute;left:50%;top:4%;transform:translate(-50%,-8px) scale(.86);z-index:8;
+  min-width:76px;min-height:62px;padding:8px 18px;border-radius:24px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:rgba(255,255,255,.96);border:3px solid #ffd3e0;
+  box-shadow:0 8px 22px rgba(75,105,140,.16);
+  opacity:0;pointer-events:none;transition:.22s cubic-bezier(.2,1.4,.4,1);
+  font-size:34px;line-height:1;
+}
+.bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-12px;margin-left:-10px;
+  border:10px solid transparent;border-top-color:#ffd3e0;border-bottom:0}
+.wavebars{display:flex;align-items:center;gap:4px;height:34px}
+.wavebars i{width:5px;height:12px;border-radius:99px;background:linear-gradient(#ff8fb4,#7a7cff);animation:wave .65s ease-in-out infinite alternate}
+.wavebars i:nth-child(2){animation-delay:-.25s}.wavebars i:nth-child(3){animation-delay:-.45s}.wavebars i:nth-child(4){animation-delay:-.1s}.wavebars i:nth-child(5){animation-delay:-.35s}
+@keyframes wave{from{height:8px}to{height:32px}}
+.zzz{position:absolute;left:62%;top:20%;z-index:7;font-size:30px;font-weight:900;color:#e8efff;pointer-events:none;
+  text-shadow:0 3px 8px rgba(20,30,60,.35);animation:zzzFloat 2.4s ease-in-out infinite}
+@keyframes zzzFloat{0%{opacity:0;transform:translate(0,12px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-46px) scale(1.25)}}
+.fx{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;font-size:clamp(26px,4.4vw,44px);filter:drop-shadow(0 4px 5px rgba(70,80,100,.15));
+  animation:floatUp 1.45s ease-out forwards}
+@keyframes floatUp{0%{opacity:0;transform:translate(0,16px) scale(.5) rotate(-8deg)}18%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(12deg)}}
+
+/* 家长小锁：弱化、放在角落，孩子不会误点 */
+.parentCorner{
+  position:absolute;right:12px;top:12px;z-index:10;width:46px;height:46px;border-radius:15px;
+  border:1px solid rgba(70,110,150,.12);background:rgba(255,255,255,.58);color:#6d8298;
+  font-size:19px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)
+}
+.parentCorner:active{transform:scale(.93)}
+
+/* 食物托盘 */
+.foodTray{
+  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:12;
+  display:flex;gap:10px;padding:10px 12px;border-radius:26px;
+  background:rgba(255,255,255,.95);border:3px solid #ffdca8;box-shadow:0 12px 28px rgba(93,70,40,.2);
+  animation:trayIn .22s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes trayIn{from{opacity:0;transform:translate(-50%,16px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.foodTray button{width:76px;height:76px;border-radius:20px;border:2px solid #ffe5bd;background:#fffaf1;
+  font-size:43px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.foodTray button:active{transform:scale(.9);background:#fff0d4}
+.phraseTray{width:min(94%,440px);flex-wrap:wrap;justify-content:center;bottom:14px;border-color:#ffc9dd}
+.phraseTray button{width:auto;min-width:96px;height:62px;padding:0 13px;display:flex;flex-direction:row;gap:6px;
+  font-size:16px;font-weight:900;color:#8a4962;border-color:#ffd7e4;background:#fff8fb}
+.phraseTray button span{font-size:25px;line-height:1}
+
+/* ---------- 底部大按钮 ---------- */
+.dock{
+  flex:0 0 auto;width:100%;max-width:860px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:9px;
+}
+.actBtn{
+  flex:1 1 0;max-width:126px;min-height:76px;border:0;border-radius:24px;background:rgba(255,255,255,.96);
+  color:#5d7389;box-shadow:0 7px 16px rgba(53,87,121,.13),inset 0 -3px 0 rgba(77,112,145,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;
+  transition:transform .12s,box-shadow .12s;
+}
+.actBtn .ic{font-size:34px;line-height:1.05}
+.actBtn small{font-size:13px;font-weight:900;letter-spacing:.5px}
+.actBtn:active{transform:translateY(2px) scale(.96);box-shadow:0 3px 8px rgba(53,87,121,.12)}
+.actBtn.mic{
+  flex:1.22 1 0;max-width:154px;border-radius:28px;color:#fff;
+  background:linear-gradient(155deg,#ffd978 0%,#ffb63e 52%,#f59a23 100%);
+  box-shadow:0 8px 20px rgba(240,154,35,.36),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(183,105,12,.18);
+}
+.actBtn.mic small{color:#fff8e9;font-size:13.5px}
+.actBtn.mic .ic{font-size:40px}
+.actBtn.mic.listening{animation:micPulse 1.05s ease-in-out infinite;background:linear-gradient(155deg,#ff9fb9,#ff6f9c 55%,#ef5587)}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,111,156,.45),0 8px 20px rgba(240,154,35,.3)}50%{box-shadow:0 0 0 13px rgba(255,111,156,0),0 8px 20px rgba(240,154,35,.3)}}
+.actBtn.on{background:#e9e6ff;color:#5b4bd0}
+
+/* ---------- 家长门 / 休息 ---------- */
+.over{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(31,48,71,.56);backdrop-filter:blur(5px)}
+.over[hidden]{display:none!important}
+.sheet{width:min(440px,100%);max-height:88dvh;overflow-y:auto;background:#fff;border-radius:28px;padding:24px 22px;
+  box-shadow:0 24px 60px rgba(20,32,48,.32);text-align:center}
+.sheet .big{font-size:54px;line-height:1.1;margin-bottom:8px}
+.sheet h2{font-size:1.28rem;margin-bottom:8px}
+.sheet p{font-size:.92rem;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.sheet input{min-height:50px;width:150px;text-align:center;border-radius:14px;border:2px solid #dbe6f2;
+  font-family:inherit;font-size:1.2rem;font-weight:900;color:var(--ink);margin:0 5px;user-select:text;-webkit-user-select:text}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.sheet button{min-height:50px;padding:10px 18px;border-radius:15px;border:2px solid #dbe6f2;background:#fff;
+  font-family:inherit;font-weight:900;font-size:.94rem;color:#4a6076;cursor:pointer}
+.sheet button.primary{background:linear-gradient(135deg,#7c6cff,#5a8dff);border-color:transparent;color:#fff}
+.sheet button:active{transform:scale(.97)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.opts button{min-width:70px;min-height:46px;padding:7px 12px}
+.opts button.on{background:#f0ecff;border-color:#8a78ff;color:#5b3fd6}
+.typeRow{display:flex;gap:8px;margin-top:8px}
+.typeRow input{flex:1 1 auto;min-width:0;width:auto;text-align:left;font-size:.95rem;font-weight:700}
+.typeRow button{flex:0 0 auto;background:#fff2f7;border-color:#ffd0df;color:#c44774}
+.tiny{font-size:.76rem!important;color:#93a5b7!important;line-height:1.55!important}
+
+@media (min-width:760px){
+  body{padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));gap:10px}
+  .stage{border-radius:36px}
+  .actBtn{min-height:88px;border-radius:26px}
+  .actBtn .ic{font-size:40px}.actBtn small{font-size:13px}
+  .actBtn.mic .ic{font-size:46px}
+  .bubble{font-size:38px;top:5%}
+}
+@media (max-width:520px){
+  body{padding-left:8px;padding-right:8px;gap:6px}
+  .stage{border-radius:24px}
+  .dock{gap:6px}
+  .actBtn{min-height:68px;border-radius:19px}
+  .actBtn .ic{font-size:29px}.actBtn small{font-size:12px}
+  .actBtn.mic .ic{font-size:34px}
+  .parentCorner{width:42px;height:42px;right:8px;top:8px}
+  .window{left:4%;top:8%;border-width:5px}
+  .picture{right:5%;width:62px;height:52px;border-width:4px}
+  .ball{width:46px;height:46px;right:7%}
+  .foodTray button{width:64px;height:64px;font-size:36px}
+}
+@media (max-height:520px){
+  body{gap:5px;padding-bottom:6px}
+  .actBtn{min-height:56px;border-radius:17px;flex-direction:row;gap:6px}
+  .actBtn .ic{font-size:26px}.actBtn small{font-size:11px}
+  .actBtn.mic .ic{font-size:29px}
+  .bubble{top:3%;min-height:46px;padding:5px 14px;font-size:26px;border-radius:18px}
+  .parentCorner{width:38px;height:38px}
+  .foodTray{bottom:8px;padding:6px 8px;gap:7px}.foodTray button{width:54px;height:54px;font-size:30px;border-radius:15px}
+  .phraseTray button{width:auto;min-width:82px;height:48px;font-size:13px;padding:0 9px}.phraseTray button span{font-size:21px}
+}
+</style>
+<script src="../voice.js"></script>
+<script src="../sound.js"></script>
+<script src="../homebtn.js"></script>
+</head>
+<body>
+
+<main class="stage" id="stage" data-speak="小猫来啦！点一点小猫，摸摸它。点金色话筒说句话，小猫会学你。还可以喂小鱼、洗澡、玩球、睡觉。">
+  <div class="window"><i class="cloud c1"></i><i class="cloud c2"></i></div>
+  <div class="sun"></div>
+  <div class="picture"></div>
+  <div class="plant">🌱</div>
+  <div class="rug"></div>
+  <div class="ball" id="ball" role="button" aria-label="和小猫玩球"></div>
+  <div class="roomShade"></div>
+
+  <div class="catArea" id="catArea">
+    <svg id="catSvg" viewBox="0 0 420 430" role="img" aria-label="会说话的小猫，点它会有反应">
+      <defs>
+        <radialGradient id="fur" cx=".38" cy=".25" r=".85">
+          <stop offset="0" stop-color="#dce9f2"/><stop offset=".55" stop-color="#b5c8d7"/><stop offset="1" stop-color="#8fa8bb"/>
+        </radialGradient>
+        <linearGradient id="furDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a9bdcc"/><stop offset="1" stop-color="#829cb1"/>
+        </linearGradient>
+        <linearGradient id="whiteFur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#edf5f8"/>
+        </linearGradient>
+        <linearGradient id="pinkEar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd7e1"/><stop offset="1" stop-color="#f4a0b8"/>
+        </linearGradient>
+        <radialGradient id="eyeGreen" cx=".36" cy=".28" r=".78">
+          <stop offset="0" stop-color="#d5ff9d"/><stop offset=".5" stop-color="#69d484"/><stop offset="1" stop-color="#168a60"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 尾巴 -->
+      <g id="tail" data-zone="tail">
+        <path d="M300 344 C383 350 397 276 350 246" fill="none" stroke="#8fa8bb" stroke-width="31" stroke-linecap="round"/>
+        <path d="M300 344 C383 350 397 276 350 246" fill="none" stroke="#b5c8d7" stroke-width="21" stroke-linecap="round"/>
+        <path d="M349 248c-5-8-4-17 2-23" fill="none" stroke="#dbe7ef" stroke-width="17" stroke-linecap="round"/>
+      </g>
+
+      <g id="catRig">
+        <!-- 身体 -->
+        <ellipse cx="210" cy="354" rx="111" ry="72" fill="url(#furDark)"/>
+        <ellipse cx="210" cy="365" rx="72" ry="55" fill="url(#whiteFur)"/>
+        <ellipse cx="146" cy="405" rx="39" ry="21" fill="url(#whiteFur)"/>
+        <ellipse cx="274" cy="405" rx="39" ry="21" fill="url(#whiteFur)"/>
+        <g class="toes" stroke="#c3d3de" stroke-width="3" stroke-linecap="round">
+          <path d="M132 405v8M146 407v8M160 405v8M260 405v8M274 407v8M288 405v8"/>
+        </g>
+
+        <!-- 左手 -->
+        <g id="pawL">
+          <ellipse cx="121" cy="350" rx="25" ry="43" transform="rotate(14 121 350)" fill="url(#fur)"/>
+          <ellipse cx="116" cy="380" rx="22" ry="19" fill="url(#whiteFur)"/>
+        </g>
+        <!-- 右手（挥手） -->
+        <g id="pawR">
+          <ellipse cx="299" cy="350" rx="25" ry="43" transform="rotate(-14 299 350)" fill="url(#fur)"/>
+          <ellipse cx="304" cy="380" rx="22" ry="19" fill="url(#whiteFur)"/>
+        </g>
+
+        <!-- 头 -->
+        <g id="headGroup">
+          <!-- 耳朵 -->
+          <path d="M105 157 C88 103 91 55 108 35 C140 42 177 72 195 105 Z" fill="url(#fur)"/>
+          <path d="M315 157 C332 103 329 55 312 35 C280 42 243 72 225 105 Z" fill="url(#fur)"/>
+          <path d="M126 143 C116 105 118 76 126 62 C146 72 169 92 181 114 Z" fill="url(#pinkEar)"/>
+          <path d="M294 143 C304 105 302 76 294 62 C274 72 251 92 239 114 Z" fill="url(#pinkEar)"/>
+
+          <!-- 脸 -->
+          <path d="M210 83 C321 83 374 151 365 237 C357 313 292 348 210 348 C128 348 63 313 55 237 C46 151 99 83 210 83 Z" fill="url(#fur)"/>
+          <!-- 额头花纹 -->
+          <g fill="none" stroke="#829db2" stroke-width="12" stroke-linecap="round" opacity=".55">
+            <path d="M210 96v31M177 103l10 27M243 103l-10 27"/>
+          </g>
+          <!-- 腮红 -->
+          <ellipse cx="102" cy="250" rx="31" ry="18" fill="#ff9eb5" opacity=".48"/>
+          <ellipse cx="318" cy="250" rx="31" ry="18" fill="#ff9eb5" opacity=".48"/>
+
+          <!-- 大眼睛 -->
+          <g class="eyes">
+            <ellipse cx="151" cy="202" rx="45" ry="53" fill="#fff"/>
+            <ellipse cx="269" cy="202" rx="45" ry="53" fill="#fff"/>
+            <g id="pupilL">
+              <circle cx="154" cy="207" r="32" fill="url(#eyeGreen)"/>
+              <ellipse cx="154" cy="209" rx="12" ry="24" fill="#17382e"/>
+              <circle cx="143" cy="190" r="10" fill="#fff"/>
+              <circle cx="165" cy="222" r="4.5" fill="#dcffe5"/>
+            </g>
+            <g id="pupilR">
+              <circle cx="266" cy="207" r="32" fill="url(#eyeGreen)"/>
+              <ellipse cx="266" cy="209" rx="12" ry="24" fill="#17382e"/>
+              <circle cx="255" cy="190" r="10" fill="#fff"/>
+              <circle cx="277" cy="222" r="4.5" fill="#dcffe5"/>
+            </g>
+          </g>
+
+          <!-- 口鼻 -->
+          <ellipse cx="184" cy="267" rx="43" ry="34" fill="url(#whiteFur)"/>
+          <ellipse cx="236" cy="267" rx="43" ry="34" fill="url(#whiteFur)"/>
+          <path d="M195 249 C204 241 216 241 225 249 C228 258 220 267 210 267 C200 267 192 258 195 249 Z" fill="#f28ba6"/>
+          <path d="M210 266v12" stroke="#765d68" stroke-width="5" stroke-linecap="round"/>
+          <g class="mouthClosed" fill="none" stroke="#765d68" stroke-width="5" stroke-linecap="round">
+            <path d="M210 278 C201 292 185 293 177 282"/>
+            <path d="M210 278 C219 292 235 293 243 282"/>
+          </g>
+          <g class="mouthOpen">
+            <ellipse cx="210" cy="286" rx="24" ry="21" fill="#78475a"/>
+            <ellipse cx="210" cy="297" rx="15" ry="9" fill="#ff9db4"/>
+          </g>
+
+          <!-- 胡须 -->
+          <g class="whisker" fill="none" stroke="#718ba0" stroke-width="4.5" stroke-linecap="round" opacity=".62">
+            <path d="M146 258 L91 246"/><path d="M146 276 L89 278"/>
+          </g>
+          <g class="whisker w2" fill="none" stroke="#718ba0" stroke-width="4.5" stroke-linecap="round" opacity=".62">
+            <path d="M274 258 L329 246"/><path d="M274 276 L331 278"/>
+          </g>
+
+          <!-- 触摸区：头 / 肚子由外层补充 -->
+          <ellipse class="zone" data-zone="head" cx="210" cy="185" rx="145" ry="112" fill="transparent"/>
+        </g>
+        <ellipse class="zone" data-zone="belly" cx="210" cy="361" rx="82" ry="57" fill="transparent"/>
+        <ellipse class="zone" data-zone="paw" cx="304" cy="374" rx="30" ry="34" fill="transparent"/>
+      </g>
+    </svg>
+    <div class="fx" id="fx"></div>
+  </div>
+
+  <div class="bubble" id="bubble" aria-hidden="true"></div>
+  <button type="button" class="parentCorner" id="parentBtn" aria-label="家长设置">🔒</button>
+
+  <div class="foodTray" id="foodTray" hidden>
+    <button type="button" data-food="fish" aria-label="小鱼">🐟</button>
+    <button type="button" data-food="milk" aria-label="牛奶">🥛</button>
+    <button type="button" data-food="chicken" aria-label="鸡腿">🍗</button>
+    <button type="button" data-food="cookie" aria-label="饼干">🍪</button>
+  </div>
+
+  <div class="foodTray phraseTray" id="phraseTray" hidden>
+    <button type="button" data-phrase="你好呀"><span>👋</span>你好呀</button>
+    <button type="button" data-phrase="我爱你"><span>💗</span>我爱你</button>
+    <button type="button" data-phrase="小猫猫"><span>🐱</span>小猫猫</button>
+    <button type="button" data-phrase="哈哈哈"><span>😄</span>哈哈哈</button>
+    <button type="button" data-phrase="喵呜"><span>🎵</span>喵呜</button>
+    <button type="button" data-phrase="再玩一次"><span>⭐</span>再玩一次</button>
+  </div>
+</main>
+
+<nav class="dock" aria-label="小猫的活动">
+  <button type="button" class="actBtn mic" id="micBtn" aria-label="点我说话，小猫学你说话">
+    <span class="ic">🎤</span><small>学说话</small>
+  </button>
+  <button type="button" class="actBtn" id="feedBtn" aria-label="喂小猫吃东西">
+    <span class="ic">🐟</span><small>喂食</small>
+  </button>
+  <button type="button" class="actBtn" id="bathBtn" aria-label="给小猫洗泡泡澡">
+    <span class="ic">🛁</span><small>洗澡</small>
+  </button>
+  <button type="button" class="actBtn" id="playBtn" aria-label="和小猫玩球">
+    <span class="ic">⚽</span><small>玩球</small>
+  </button>
+  <button type="button" class="actBtn" id="sleepBtn" aria-label="陪小猫睡觉">
+    <span class="ic">🌙</span><small>睡觉</small>
+  </button>
+</nav>
+
+<!-- 休息锁屏 -->
+<div class="over" id="lock" hidden>
+  <div class="sheet">
+    <div class="big">🌙😴</div>
+    <h2>小猫睡着啦，我们也休息一下</h2>
+    <p>今天已经玩了 <b id="lockMin">15</b> 分钟。<br>看看窗外，喝口水，等会儿再来找小猫。</p>
+    <div class="btnrow">
+      <button type="button" class="primary" id="lockHome">🏠 回首页</button>
+      <button type="button" id="lockMore">👨‍👩‍👧 家长调整时间</button>
+    </div>
+  </div>
+</div>
+
+<!-- 家长设置（乘法门，幼儿无法自行进入） -->
+<div class="over" id="parentModal" hidden>
+  <div class="sheet">
+    <div id="gateBox">
+      <div class="big">🔒</div>
+      <h2>家长验证</h2>
+      <p>请回答：<b id="gateQ">3 × 4 = ?</b></p>
+      <input id="gateInput" type="number" inputmode="numeric" placeholder="答案" autocomplete="off">
+      <div class="btnrow">
+        <button type="button" class="primary" id="gateOk">确定</button>
+        <button type="button" id="gateCancel">取消</button>
+      </div>
+    </div>
+    <div id="parentBody" hidden>
+      <div class="big">👨‍👩‍👧</div>
+      <h2>家长设置</h2>
+      <p>每天游玩时长（仅本设备记录）</p>
+      <div class="opts" id="limitOpts">
+        <button type="button" data-min="10">10 分</button>
+        <button type="button" data-min="15">15 分</button>
+        <button type="button" data-min="20">20 分</button>
+        <button type="button" data-min="30">30 分</button>
+        <button type="button" data-min="0">不限时</button>
+      </div>
+      <p class="tiny" id="parentStat">今天已玩 0 分钟</p>
+      <p style="margin-top:16px">麦克风不可用时，可以在这里打字，让小猫用猫声读出来</p>
+      <div class="typeRow">
+        <input id="sayInput" type="text" maxlength="80" placeholder="输入一句话" autocomplete="off">
+        <button type="button" id="sayBtn" aria-label="让小猫学这句话">📣</button>
+      </div>
+      <p class="tiny" style="margin-top:14px">本页没有广告、没有外链、没有购买入口。录音只在本机处理，不会上传。</p>
+      <div class="btnrow"><button type="button" class="primary" id="parentClose">完成</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 麦克风帮助 -->
+<div class="over" id="micHelp" hidden>
+  <div class="sheet">
+    <div class="big">🎤</div>
+    <h2>请爸爸妈妈帮忙打开麦克风</h2>
+    <p id="micHelpText">允许使用麦克风后，小猫就能学你说话。<br>也可以先摸摸小猫、喂它吃小鱼。</p>
+    <div class="btnrow">
+      <button type="button" class="primary" id="micRetry">打开麦克风</button>
+      <button type="button" id="micPhrase">点一句学舌</button>
+      <button type="button" id="micClose">先和小猫玩</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), cat = $('catSvg'), bubble = $('bubble'), fx = $('fx');
+  var micBtn = $('micBtn'), foodTray = $('foodTray'), phraseTray = $('phraseTray');
+  var voice = window.XNLY && XNLY.voice, sound = window.XNLY && XNLY.sound;
+
+  var INTRO = stage.getAttribute('data-speak');
+  var KEY = 'xnly.talkcat.v2';
+  var SLEEPING = false, LOCKED = false, GREETED = false, userActed = false;
+  var talkTimer = 0, bubbleTimer = 0, idleTimer = 0, sleepTimer = 0;
+  var lastInteraction = Date.now();
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function volume() {
+    var n = Number(lsGet('xnly_vol'));
+    return isFinite(n) ? Math.max(0, Math.min(100, n)) / 100 : 1;
+  }
+  function soundOff() { return lsGet('xnly_sound_off') === '1'; }
+  function voiceOff() { return lsGet('xnly_voice_off') === '1'; }
+  function clamp(v) { return Math.max(0, Math.min(100, v)); }
+  function dayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  /* ---------------- 游玩时长 ---------------- */
+  var st = {};
+  try { st = JSON.parse(lsGet(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  if (st.day !== dayKey()) { st.day = dayKey(); st.playMs = 0; }
+  st.playMs = typeof st.playMs === 'number' && st.playMs >= 0 ? st.playMs : 0;
+  st.limitMin = [0, 10, 15, 20, 30].indexOf(st.limitMin) >= 0 ? st.limitMin : 15;
+  function save() { try { lsSet(KEY, JSON.stringify(st)); } catch (e) { } }
+  function remainMin() { return st.limitMin ? Math.max(0, Math.ceil((st.limitMin * 60000 - st.playMs) / 60000)) : 0; }
+  function paintParentStat() {
+    var el = $('parentStat');
+    if (el) el.textContent = '今天已玩 ' + Math.floor(st.playMs / 60000) + ' 分钟' + (st.limitMin ? '，限额 ' + st.limitMin + ' 分钟' : '，不限时');
+  }
+
+  /* ---------------- 音效 ---------------- */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, master = null;
+  function ac() {
+    if (!AC) return null;
+    if (!actx) { try { actx = new AC(); } catch (e) { return null; } }
+    if (actx.state === 'suspended') { try { actx.resume(); } catch (e) { } }
+    if (!master) {
+      try { master = actx.createGain(); master.connect(actx.destination); } catch (e) { master = null; }
+    }
+    if (master) { try { master.gain.value = volume(); } catch (e) { } }
+    return actx;
+  }
+  function tone(freq, dur, type, gain, delay, slideTo) {
+    if (soundOff()) return;
+    var a = ac(); if (!a) return;
+    var t = a.currentTime + (delay || 0);
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(.0001, (gain || .08) * volume()), t + .02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master || a.destination);
+    o.start(t); o.stop(t + dur + .02);
+  }
+  var meowBuffer = null, meowLoading = false;
+  function loadMeow() {
+    if (meowBuffer || meowLoading) return;
+    var a = ac(); if (!a) return;
+    meowLoading = true;
+    fetch('../audio/animals/cat.mp3').then(function (r) { return r.arrayBuffer(); })
+      .then(function (buf) { return new Promise(function (res, rej) { a.decodeAudioData(buf, res, rej); }); })
+      .then(function (buf) { meowBuffer = buf; })
+      .catch(function () { meowBuffer = null; })
+      .then(function () { meowLoading = false; });
+  }
+  function meow(rate) {
+    if (soundOff()) return;
+    var a = ac(); if (!a) return;
+    rate = rate || 1;
+    if (meowBuffer) {
+      try {
+        var src = a.createBufferSource(), g = a.createGain();
+        src.buffer = meowBuffer; src.playbackRate.value = rate;
+        g.gain.value = .72 * volume();
+        src.connect(g); g.connect(master || a.destination);
+        src.start();
+        return;
+      } catch (e) { }
+    }
+    /* 合成猫叫兜底 */
+    var t = a.currentTime, o = a.createOscillator(), g2 = a.createGain(), f = a.createBiquadFilter();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(720 * rate, t);
+    o.frequency.exponentialRampToValueAtTime(500 * rate, t + .24);
+    o.frequency.exponentialRampToValueAtTime(690 * rate, t + .34);
+    f.type = 'lowpass'; f.frequency.value = 1800;
+    g2.gain.setValueAtTime(.0001, t);
+    g2.gain.exponentialRampToValueAtTime(Math.max(.0001, .09 * volume()), t + .04);
+    g2.gain.exponentialRampToValueAtTime(.0001, t + .38);
+    o.connect(f); f.connect(g2); g2.connect(master || a.destination);
+    o.start(t); o.stop(t + .4);
+  }
+  function purr() {
+    if (soundOff()) return;
+    var a = ac(); if (!a) return;
+    var t = a.currentTime, o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+    o.type = 'triangle'; o.frequency.value = 96;
+    lfo.type = 'sine'; lfo.frequency.value = 27; lg.gain.value = .035;
+    lfo.connect(lg); lg.connect(g.gain);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.linearRampToValueAtTime(Math.max(.0001, .055 * volume()), t + .12);
+    g.gain.exponentialRampToValueAtTime(.0001, t + 1.35);
+    o.connect(g); g.connect(master || a.destination);
+    o.start(t); lfo.start(t); o.stop(t + 1.4); lfo.stop(t + 1.4);
+  }
+  function giggle() {
+    tone(660, .1, 'sine', .055, 0, 880);
+    tone(760, .1, 'sine', .055, .13, 1040);
+    tone(880, .14, 'sine', .05, .26, 1180);
+  }
+  function splash() {
+    if (soundOff()) return;
+    var a = ac(); if (!a) return;
+    try {
+      var len = Math.floor(a.sampleRate * .55), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+      var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1200; f.Q.value = .6;
+      g.gain.value = .16 * volume();
+      src.connect(f); f.connect(g); g.connect(master || a.destination); src.start();
+    } catch (e) { }
+    tone(880, .12, 'sine', .04, .1, 1320);
+    tone(1180, .14, 'sine', .035, .25, 1560);
+  }
+  function pop() { tone(520, .12, 'sine', .08, 0, 980); }
+  function snore() { tone(150, .5, 'triangle', .035, 0, 105); }
+
+  /* ---------------- 表情 / 动画 / 语音 ---------------- */
+  function showBubble(kind) {
+    clearTimeout(bubbleTimer);
+    bubble.innerHTML = kind === 'wave'
+      ? '<span class="wavebars"><i></i><i></i><i></i><i></i><i></i></span>'
+      : kind;
+    bubble.classList.add('show');
+    bubbleTimer = setTimeout(function () { bubble.classList.remove('show'); }, 2600);
+  }
+  function burst(chars, n) {
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.textContent = chars[Math.floor(Math.random() * chars.length)];
+      s.style.left = (30 + Math.random() * 40) + '%';
+      s.style.top = (38 + Math.random() * 28) + '%';
+      s.style.setProperty('--dx', ((Math.random() - .5) * 150).toFixed(0) + 'px');
+      s.style.setProperty('--dy', (-70 - Math.random() * 100).toFixed(0) + 'px');
+      fx.appendChild(s);
+      (function (el) { setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); }, 1550); })(s);
+    }
+  }
+  function restartAnim(cls, ms) {
+    cat.classList.remove(cls);
+    void cat.getBoundingClientRect();
+    cat.classList.add(cls);
+    setTimeout(function () { cat.classList.remove(cls); }, ms);
+  }
+  function stopMouth() { clearTimeout(talkTimer); cat.classList.remove('talking', 'eating'); }
+  function mouthFor(ms, eating) {
+    clearTimeout(talkTimer);
+    cat.classList.remove('talking', 'eating');
+    cat.classList.add(eating ? 'eating' : 'talking');
+    talkTimer = setTimeout(stopMouth, ms);
+  }
+  function cancelSpeech() {
+    try { voice && voice.cancel && voice.cancel(); } catch (e) { }
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { }
+    stopMouth();
+  }
+  function say(text, opts) {
+    opts = opts || {};
+    if (voiceOff()) return;
+    if (voice && voice.speak) {
+      voice.speak(text, { pitch: opts.pitch || 1.7, single: true, force: !!opts.force });
+    } else if ('speechSynthesis' in window) {
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-CN'; u.pitch = opts.pitch || 1.7; u.volume = volume();
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      } catch (e) { }
+    }
+    mouthFor(Math.min(9000, Math.max(900, text.length * 230)), false);
+  }
+  function markInteraction() { lastInteraction = Date.now(); userActed = true; }
+  function closeTrays() { foodTray.hidden = true; phraseTray.hidden = true; }
+  function speakPhrase(text) {
+    if (LOCKED) return;
+    markInteraction();
+    if (SLEEPING) wake(true);
+    cancelSpeech();
+    showBubble('🗣️');
+    if (voice && voice.speak) voice.speak(text, { pitch: 2, single: true });
+    else say(text, { pitch: 2 });
+    mouthFor(Math.min(9000, 1100 + text.length * 240));
+  }
+
+  var PHRASES = {
+    head: ['喵～最喜欢你啦！', '呼噜呼噜，再摸一下嘛。', '嘿嘿，好舒服呀。'],
+    belly: ['好痒呀，哈哈哈哈！', '喵呜，肚子好痒！'],
+    tail: ['哎呀，别拉尾巴呀！', '喵！吓我一跳。'],
+    paw: ['嗨！你好呀！', '喵～我们一起玩吧。']
+  };
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  function wake(silent) {
+    if (!SLEEPING) return;
+    SLEEPING = false;
+    clearInterval(sleepTimer); sleepTimer = 0;
+    cat.classList.remove('sleeping');
+    stage.classList.remove('night');
+    micBtn.classList.remove('on');
+    var z = fx.querySelector('.zzz'); if (z) z.remove();
+    if (!silent) { meow(1.15); say('睡醒啦，精神满满！', 1.8); showBubble('😸'); }
+  }
+  function doSleep() {
+    if (LOCKED) return;
+    if (SLEEPING) { wake(); return; }
+    cancelSpeech();
+    SLEEPING = true;
+    cat.classList.add('sleeping');
+    stage.classList.add('night');
+    showBubble('😴');
+    say('呼……呼……小猫睡觉啦。', 1.25);
+    function zzz() {
+      if (!SLEEPING) return;
+      var z = document.createElement('div');
+      z.className = 'zzz'; z.textContent = 'Zzz'; z.style.left = (58 + Math.random() * 8) + '%';
+      fx.appendChild(z);
+      setTimeout(function () { z.parentNode && z.parentNode.removeChild(z); }, 5200);
+      snore();
+    }
+    setTimeout(zzz, 700);
+    clearInterval(sleepTimer);
+    sleepTimer = setInterval(zzz, 4300);
+    markInteraction();
+  }
+
+  function react(zone) {
+    if (LOCKED) return;
+    markInteraction();
+    if (SLEEPING) { wake(); return; }
+    if (zone === 'head') {
+      restartAnim('happy', 700); burst(['💕', '✨', '💛'], 5); purr(); showBubble('😻');
+      if (Math.random() < .45) say(pick(PHRASES.head), 1.75); else mouthFor(650);
+    } else if (zone === 'belly') {
+      restartAnim('giggle', 1100); burst(['😂', '💗', '✨'], 5); giggle();
+      say(pick(PHRASES.belly), 1.95); showBubble('😹');
+    } else if (zone === 'tail') {
+      restartAnim('jump', 700); meow(1.55); showBubble('❗');
+      say(pick(PHRASES.tail), 1.85);
+    } else {
+      restartAnim('wave', 1500); meow(1.15); showBubble('👋');
+      if (Math.random() < .6) say(pick(PHRASES.paw), 1.8); else mouthFor(600);
+    }
+  }
+
+  cat.addEventListener('pointerdown', function (e) {
+    var zEl = e.target && e.target.closest ? e.target.closest('[data-zone]') : null;
+    react((zEl && zEl.getAttribute('data-zone')) || 'head');
+  });
+
+  /* 眼球跟随小手 / 鼠标 */
+  var pupilL = $('pupilL'), pupilR = $('pupilR');
+  var lookX = 0, lookY = 0;
+  function paintEyes() {
+    pupilL.setAttribute('transform', 'translate(' + lookX.toFixed(1) + ',' + lookY.toFixed(1) + ')');
+    pupilR.setAttribute('transform', 'translate(' + lookX.toFixed(1) + ',' + lookY.toFixed(1) + ')');
+  }
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    if (!r.width) return;
+    lookX = Math.max(-7, Math.min(7, (e.clientX - (r.left + r.width / 2)) / r.width * 22));
+    lookY = Math.max(-5, Math.min(5, (e.clientY - (r.top + r.height * .42)) / r.height * 16));
+    paintEyes();
+  });
+  stage.addEventListener('pointerleave', function () { lookX = 0; lookY = 0; paintEyes(); });
+
+  /* ---------------- 喂食 / 洗澡 / 玩球 ---------------- */
+  $('feedBtn').addEventListener('click', function () {
+    if (LOCKED) return;
+    markInteraction();
+    if (SLEEPING) wake();
+    phraseTray.hidden = true;
+    foodTray.hidden = !foodTray.hidden;
+    if (!foodTray.hidden) { showBubble('😋'); meow(1.12); }
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && (e.target.closest('#foodTray') || e.target.closest('#feedBtn') ||
+        e.target.closest('#phraseTray') || e.target.closest('#micBtn'))) return;
+    closeTrays();
+  });
+  var FOOD = {
+    fish: { emoji: ['🐟', '✨', '💛'], text: '哇，是我最爱的小鱼！喵呜～' },
+    milk: { emoji: ['🥛', '😋', '💗'], text: '咕嘟咕嘟，牛奶真好喝！' },
+    chicken: { emoji: ['🍗', '😋', '✨'], text: '啊呜啊呜，鸡腿真好吃！' },
+    cookie: { emoji: ['🍪', '😻', '💕'], text: '香香脆脆的饼干，谢谢你！' }
+  };
+  Array.prototype.forEach.call(foodTray.querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      if (LOCKED) return;
+      var f = FOOD[b.getAttribute('data-food')] || FOOD.fish;
+      foodTray.hidden = true;
+      if (SLEEPING) wake(true);
+      restartAnim('happy', 800); mouthFor(1500, true);
+      burst(f.emoji, 7); meow(1.08);
+      setTimeout(function () { if (!voiceOff()) say(f.text, 1.8); else mouthFor(1500, true); }, 350);
+      showBubble('😋'); markInteraction();
+    });
+  });
+  $('bathBtn').addEventListener('click', function () {
+    if (LOCKED) return;
+    markInteraction();
+    if (SLEEPING) wake(true);
+    restartAnim('shake', 650); splash();
+    burst(['🫧', '💧', '🧼'], 12); showBubble('🛁');
+    say('洗泡泡澡啦，搓搓搓，好舒服！', 1.9);
+  });
+  function playBall() {
+    if (LOCKED) return;
+    markInteraction();
+    if (SLEEPING) wake(true);
+    var ball = $('ball');
+    ball.classList.remove('rolling'); void ball.getBoundingClientRect(); ball.classList.add('rolling');
+    restartAnim('pounce', 1200); pop();
+    burst(['⭐', '⚽', '💛'], 5); showBubble('⚽');
+    setTimeout(function () { meow(1.2); giggle(); }, 420);
+    say('接住小球啦！哈哈，真好玩！', 1.8);
+    setTimeout(function () { ball.classList.remove('rolling'); }, 1250);
+  }
+  $('playBtn').addEventListener('click', playBall);
+  $('ball').addEventListener('click', playBall);
+  $('sleepBtn').addEventListener('click', doSleep);
+
+  /* ---------------- 录音 + 猫声复读 ---------------- */
+  var mediaStream = null, recorder = null, recChunks = [], recStart = 0;
+  var recAnalyser = null, recRAF = 0, lastVoice = 0, speechSeen = false;
+  var recording = false, stopping = false, startingMic = false;
+  var playbackSrc = null, playbackEl = null;
+
+  function stopPlayback() {
+    try { playbackSrc && playbackSrc.stop(); } catch (e) { }
+    try { playbackEl && playbackEl.pause(); } catch (e) { }
+    playbackSrc = null; playbackEl = null;
+    stopMouth();
+  }
+  function setListening(on) {
+    recording = on;
+    micBtn.classList.toggle('listening', on);
+    micBtn.querySelector('.ic').textContent = on ? '⏹' : '🎤';
+    micBtn.setAttribute('aria-label', on ? '停止录音并复读' : '点我说话，小猫学你说话');
+    cat.classList.toggle('listening', on);
+    if (on) showBubble('wave');
+  }
+  function cleanupStream() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) { } });
+      mediaStream = null;
+    }
+    if (recRAF) cancelAnimationFrame(recRAF);
+    recRAF = 0;
+    try { recAnalyser && recAnalyser.disconnect(); } catch (e) { }
+    recAnalyser = null;
+  }
+  function resetRecUI() { setListening(false); cleanupStream(); }
+
+  function micHelp(msg) {
+    resetRecUI();
+    $('micHelpText').innerHTML = msg || '允许使用麦克风后，小猫就能学你说话。<br>也可以先摸摸小猫、喂它吃小鱼。';
+    $('micRetry').hidden = !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.isSecureContext);
+    $('micHelp').hidden = false;
+  }
+
+  function monitor() {
+    if (!recording || !recAnalyser) return;
+    var buf = new Uint8Array(recAnalyser.fftSize);
+    function tick() {
+      if (!recording || !recAnalyser) return;
+      recAnalyser.getByteTimeDomainData(buf);
+      var sum = 0;
+      for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
+      var rms = Math.sqrt(sum / buf.length);
+      var now = Date.now();
+      if (rms > .035) { speechSeen = true; lastVoice = now; }
+      var elapsed = now - recStart;
+      if (speechSeen && elapsed > 1100 && now - lastVoice > 1150) { stopRecording(); return; }
+      if (!speechSeen && elapsed > 6500) {
+        stopRecording(true);
+        say('没有听到声音，靠近一点再说一次吧。', 1.7);
+        showBubble('👂');
+        return;
+      }
+      if (elapsed > 14000) { stopRecording(); return; }
+      recRAF = requestAnimationFrame(tick);
+    }
+    recRAF = requestAnimationFrame(tick);
+  }
+
+  function stopRecording(noReplay) {
+    if (!recording || stopping) return;
+    stopping = true;
+    if (recRAF) cancelAnimationFrame(recRAF);
+    recRAF = 0;
+    try {
+      if (recorder && recorder.state !== 'inactive') {
+        recorder._noReplay = !!noReplay;
+        recorder.stop();
+      }
+    } catch (e) { finishRecorder(noReplay); }
+  }
+
+  function finishRecorder(noReplay) {
+    var blob = new Blob(recChunks, { type: (recorder && recorder.mimeType) || 'audio/webm' });
+    var size = blob.size;
+    var stream = mediaStream;
+    resetRecUI();
+    stopping = false;
+    recorder = null; recChunks = [];
+    if (stream) stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) { } });
+    if (noReplay || size < 1200) return;
+    replayBlob(blob);
+  }
+
+  function replayBlob(blob) {
+    cancelSpeech();
+    showBubble('🗣️');
+    var a = ac();
+    if (!a) { fallbackAudioURL(blob); return; }
+    a.resume && a.resume();
+    var reader = new FileReader();
+    reader.onload = function () {
+      var arr = reader.result;
+      a.decodeAudioData(arr.slice(0), function (buf) {
+        try {
+          var src = a.createBufferSource(), g = a.createGain();
+          src.buffer = buf;
+          src.playbackRate.value = 1.28;
+          try { src.detune.value = 260; } catch (e) { }
+          g.gain.value = voiceOff() ? 0 : .95 * volume();
+          src.connect(g); g.connect(master || a.destination);
+          playbackSrc = src;
+          src.onended = function () { if (playbackSrc === src) playbackSrc = null; stopMouth(); };
+          src.start();
+          mouthFor(Math.min(12000, buf.duration * 1000 / 1.2), false);
+        } catch (e) { fallbackAudioURL(blob); }
+      }, function () { fallbackAudioURL(blob); });
+    };
+    reader.onerror = function () { fallbackAudioURL(blob); };
+    reader.readAsArrayBuffer(blob);
+  }
+  function fallbackAudioURL(blob) {
+    try {
+      var url = URL.createObjectURL(blob), audio = new Audio(url);
+      playbackEl = audio;
+      audio.playbackRate = 1.3;
+      try { audio.preservesPitch = false; } catch (e) { }
+      audio.volume = voiceOff() ? 0 : Math.min(1, volume());
+      audio.onended = function () { stopMouth(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); };
+      audio.onerror = function () { stopMouth(); URL.revokeObjectURL(url); };
+      audio.play().then(function () { mouthFor(6000); }).catch(function () { stopMouth(); });
+    } catch (e) { stopMouth(); }
+  }
+
+  function startLocalRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      micHelp('这个浏览器不能直接录音。<br>可以点“点一句学舌”，让小猫用好玩的声音说话。');
+      return;
+    }
+    recChunks = []; speechSeen = false; stopping = false; startingMic = true;
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+      .then(function (stream) {
+        startingMic = false;
+        mediaStream = stream;
+        var a = ac();
+        if (a) {
+          try {
+            var src = a.createMediaStreamSource(stream);
+            recAnalyser = a.createAnalyser(); recAnalyser.fftSize = 1024;
+            src.connect(recAnalyser);
+          } catch (e) { recAnalyser = null; }
+        }
+        try {
+          recorder = new MediaRecorder(stream);
+        } catch (e) {
+          cleanupStream();
+          micHelp('这个浏览器不能录音。<br>可以点“点一句学舌”，让小猫用好玩的声音说话。');
+          return;
+        }
+        recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+        recorder.onstop = function () { finishRecorder(recorder && recorder._noReplay); };
+        recorder.onerror = function () { resetRecUI(); micHelp(); };
+        recorder.start(250);
+        recStart = Date.now(); lastVoice = recStart;
+        setListening(true);
+        tone(880, .09, 'sine', .05);
+        tone(1174, .12, 'sine', .045, .1);
+        /* 不播放 TTS 提示语，避免把“我在听”也录进去；稍后开始检测说话声 */
+        setTimeout(function () { if (recording) { recStart = Date.now(); lastVoice = Date.now(); speechSeen = false; monitor(); } }, 650);
+      })
+      .catch(function (err) {
+        startingMic = false;
+        cleanupStream();
+        if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) {
+          micHelp('麦克风权限没有打开。<br>请在浏览器设置里允许麦克风，再点“再试一次”。<br>也可以先摸摸小猫、喂它吃小鱼。');
+        } else {
+          micHelp('当前打开方式不支持录音。<br>请爸爸妈妈用 Safari 或 Chrome 打开，并允许麦克风。<br>也可以点“点一句学舌”或在家长设置里打字。');
+        }
+      });
+  }
+
+  function togglePhrases(force) {
+    foodTray.hidden = true;
+    phraseTray.hidden = typeof force === 'boolean' ? !force : !phraseTray.hidden;
+    if (!phraseTray.hidden) { showBubble('🗣️'); meow(1.1); }
+  }
+  Array.prototype.forEach.call(phraseTray.querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      phraseTray.hidden = true;
+      speakPhrase(b.getAttribute('data-phrase') || '你好呀');
+    });
+  });
+  micBtn.addEventListener('click', function () {
+    if (LOCKED) return;
+    markInteraction(); GREETED = true;
+    ac(); loadMeow();
+    if (SLEEPING) wake(true);
+    if (startingMic) return;
+    if (recording) { stopRecording(); return; }
+    /* 第二次点话筒：停止录音并马上复读；若没有录音，则展开简单学舌短语 */
+    if (!phraseTray.hidden) { togglePhrases(false); return; }
+    stopPlayback();
+    cancelSpeech();
+    foodTray.hidden = true;
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder &&
+        (location.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      startLocalRecording();
+    } else {
+      togglePhrases(true);
+      if (!window.isSecureContext) {
+        bubble.innerHTML = '🔇';
+      }
+    }
+  });
+  $('micRetry').addEventListener('click', function () { $('micHelp').hidden = true; setTimeout(startLocalRecording, 80); });
+  $('micPhrase').addEventListener('click', function () { $('micHelp').hidden = true; togglePhrases(true); });
+  $('micClose').addEventListener('click', function () { $('micHelp').hidden = true; meow(1.1); });
+
+  /* ---------------- 家长门 / 时长锁 ---------------- */
+  var gateAns = 0, extendMode = false;
+  function newGate() {
+    var a = 3 + Math.floor(Math.random() * 7), b = 3 + Math.floor(Math.random() * 7);
+    gateAns = a * b;
+    $('gateQ').textContent = a + ' × ' + b + ' = ?';
+    $('gateInput').value = '';
+  }
+  function openParent(extend) {
+    extendMode = !!extend;
+    $('parentModal').hidden = false;
+    $('gateBox').hidden = false; $('parentBody').hidden = true;
+    newGate();
+    setTimeout(function () { try { $('gateInput').focus(); } catch (e) { } }, 80);
+  }
+  $('parentBtn').addEventListener('click', function () { if (!LOCKED) openParent(false); });
+  $('lockMore').addEventListener('click', function () { openParent(true); });
+  $('gateCancel').addEventListener('click', function () {
+    $('parentModal').hidden = true;
+    if (extendMode && LOCKED) $('lock').hidden = false;
+  });
+  function passGate() {
+    if (Number($('gateInput').value) === gateAns) {
+      $('gateBox').hidden = true; $('parentBody').hidden = false;
+      Array.prototype.forEach.call($('limitOpts').querySelectorAll('button'), function (b) {
+        b.classList.toggle('on', Number(b.getAttribute('data-min')) === st.limitMin);
+      });
+      paintParentStat();
+    } else {
+      $('gateInput').value = '';
+      newGate();
+      $('gateQ').textContent = '再算一次哦：' + $('gateQ').textContent;
+    }
+  }
+  $('gateOk').addEventListener('click', passGate);
+  $('gateInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') passGate(); });
+  Array.prototype.forEach.call($('limitOpts').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      st.limitMin = Number(b.getAttribute('data-min'));
+      save(); paintParentStat();
+      Array.prototype.forEach.call($('limitOpts').querySelectorAll('button'), function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      if (st.limitMin === 0) {
+        st.playMs = 0; LOCKED = false; $('lock').hidden = true;
+      }
+    });
+  });
+  $('parentClose').addEventListener('click', function () {
+    $('parentModal').hidden = true;
+    if (extendMode && LOCKED) $('lock').hidden = false;
+  });
+  $('lockHome').addEventListener('click', function () { location.href = '../index.html'; });
+
+  function openLock() {
+    LOCKED = true;
+    if (recording && recMode === 'media') stopRecording(true);
+    cancelSpeech(); stopPlayback();
+    $('lockMin').textContent = st.limitMin;
+    $('lock').hidden = false;
+    save();
+  }
+
+  function submitTyped() {
+    var v = $('sayInput').value.trim().slice(0, 80);
+    if (!v) return;
+    $('sayInput').value = '';
+    cancelSpeech();
+    showBubble('🗣️');
+    if (voice && voice.speak) voice.speak(v, { pitch: 2, single: true, force: true });
+    mouthFor(Math.min(10000, 1200 + v.length * 240));
+  }
+  $('sayBtn').addEventListener('click', submitTyped);
+  $('sayInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') submitTyped(); });
+
+  setInterval(function () {
+    if (LOCKED || document.hidden) return;
+    st.playMs += 1000;
+    if (Math.floor(st.playMs / 1000) % 10 === 0) save();
+    if (st.limitMin > 0 && st.playMs >= st.limitMin * 60000) openLock();
+  }, 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      save();
+      if (recording) stopRecording(true);
+      cancelSpeech();
+    }
+  });
+  window.addEventListener('pagehide', save);
+
+  /* 待机小动作：眨眼之外，偶尔歪头、伸懒腰、轻轻叫一声 */
+  function idleLoop() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (!LOCKED && !SLEEPING && !recording && Date.now() - lastInteraction > 7000 && !document.hidden) {
+        var r = Math.random();
+        if (r < .35) restartAnim('happy', 750);
+        else if (r < .65) { lookX = (Math.random() - .5) * 12; lookY = (Math.random() - .5) * 8; paintEyes(); }
+        else { meow(.92); mouthFor(600); }
+        lastInteraction = Date.now() - 3000;
+      }
+      idleLoop();
+    }, 8000 + Math.random() * 7000);
+  }
+
+  /* ---------------- 进入自动朗读玩法 ---------------- */
+  window.replayCurrent = function () {
+    GREETED = true;
+    if (voice && voice.forceNext) voice.forceNext();
+    if (voice && voice.speak) voice.speak(INTRO, { single: true, force: true, pitch: 1.55 });
+    mouthFor(Math.min(12000, 1800 + INTRO.length * 180));
+    showBubble('😺');
+  };
+  function greet() {
+    if (GREETED || voiceOff()) return;
+    GREETED = true;
+    setTimeout(function () {
+      if (LOCKED) return;
+      if (voice && voice.speak) voice.speak(INTRO, { pitch: 1.55 });
+      mouthFor(Math.min(12000, 1800 + INTRO.length * 180));
+      showBubble('😺');
+    }, 380);
+  }
+  greet();
+  /* iOS 首次触摸后补一次（若自动朗读被系统拦截） */
+  document.addEventListener('pointerdown', function once() {
+    ac(); loadMeow();
+    setTimeout(function () {
+      if (userActed || voiceOff()) return;
+      var speaking = false;
+      try { speaking = !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); } catch (e) { }
+      if (!speaking) window.replayCurrent();
+    }, 100);
+    document.removeEventListener('pointerdown', once);
+  }, { once: true, capture: true });
+
+  paintParentStat();
+  idleLoop();
+  save();
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('../sw.js').catch(function () { });
+  }
+})();
+</script>
+</body>
+</html>

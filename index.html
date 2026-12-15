@@ -119,6 +119,10 @@
             .card:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(36, 59, 83, .16); }
         }
         .card .ico { font-size: 4.4rem; line-height: 1.15; }
+        .card .ico img { width: 1.32em; height: 1.32em; object-fit: contain; display: block;
+            border-radius: 24%; filter: drop-shadow(0 7px 9px rgba(53, 87, 121, .20)); }
+        .card.catCard { background: linear-gradient(160deg, #ffffff, #eaf5ff); border-color: rgba(90, 169, 239, .30); }
+        .card.catCard .name { color: #226fa8; }
         .card .name { font-size: 1.25rem; font-weight: 800; }
         .card .desc { font-size: .9rem; color: #7b8ea8; text-align: center; line-height: 1.35; }
         @media (min-width: 700px) {
@@ -374,6 +378,11 @@
                 <span class="ico">🫧</span>
                 <span class="name">拍泡泡</span>
                 <span class="desc">手眼协调 · 点破小泡泡</span>
+            </a>
+        <a class="card catCard" style="--c:#5aa9ef" data-stage="kid" data-name="会说话的小猫" href="games/talking-cat.html">
+                <span class="ico"><img src="games/img/talking-cat-192.png" alt="会说话的小猫"></span>
+                <span class="name">会说话的小猫</span>
+                <span class="desc">学你说话 · 摸头 · 喂食 · 玩球</span>
             </a>
         <a class="card" style="--c:#f9c74f" data-stage="kid" data-name="动物喂食" href="games/animal-feed.html">
                 <span class="ico">🐰🥕</span>
@@ -706,6 +715,7 @@
     'games/shadow.html': ['science', 1],
     'games/bubble.html': ['game', 1],
     'games/animal-feed.html': ['science', 2],
+    'games/talking-cat.html': ['game', 1],
     'games/pattern.html': ['science', 2],
     'games/weather.html': ['science', 1],
     'games/steps.html': ['science', 2],
