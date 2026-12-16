@@ -185,7 +185,7 @@
  *           （15 条 mp3，-10% 语速），失败回退系统语音；首页卡片同色。
  *           附「在抖音里看」兜底链接；看原声期间暂停自动跳题，已答题关闭后 1.6s 继续。
  */
-var CACHE = 'xnly-v129' // v129: 摸鼻子/脚(头以下或快速点击)算打猫：3D用点击位置+节奏识别+摇头反应，2D给鼻子/脚加独立点击区，搞笑求饶台词+躲闪动画；v128: 新增4种可吃食物(苹果/香蕉/葡萄/蛋糕,emoji图标)+flyFood支持emoji+互动语音全面夸张逗趣化；v127: 换装按钮从食物物品栏移到底部dock主操作栏（dock改为5列）；v126: 底部5个动作按钮合并为一键随机动作（手动滑动猫仍按真实手势）；v125: 换装改为点一下随机变装（去掉选择面板）+ 古诗扩充到22首三年级以下简单诗；v124: 合并 sudoku1 的3D版会说话的小猫（Three.js 猫 + 换装/跳舞/场景，含2D回退）；v122: 小猫手机竖屏改为整行大学话按钮+四个宽活动键，首页图标放大；v121 新增「会说话的小猫」本地变声复读与无广告互动 // 2026-12-09: 题库 D级104/105 // 20261130 经典长对话听力（100 段/300 题 + 双音色音频）; // v109: puzzles.js +2
+var CACHE = 'xnly-v130' // v130: 会说话的小猫换成 trae 站点单文件新版（自包含 three.js/图标/音效；温柔点触、随机换装、闲置邀请、32套衣柜+6毛色）；precache 移除不再使用的 vendor/cat3d.js 与 cat-icons；v128: 新增4种可吃食物(苹果/香蕉/葡萄/蛋糕,emoji图标)+flyFood支持emoji+互动语音全面夸张逗趣化；v127: 换装按钮从食物物品栏移到底部dock主操作栏（dock改为5列）；v126: 底部5个动作按钮合并为一键随机动作（手动滑动猫仍按真实手势）；v125: 换装改为点一下随机变装（去掉选择面板）+ 古诗扩充到22首三年级以下简单诗；v124: 合并 sudoku1 的3D版会说话的小猫（Three.js 猫 + 换装/跳舞/场景，含2D回退）；v122: 小猫手机竖屏改为整行大学话按钮+四个宽活动键，首页图标放大；v121 新增「会说话的小猫」本地变声复读与无广告互动 // 2026-12-09: 题库 D级104/105 // 20261130 经典长对话听力（100 段/300 题 + 双音色音频）; // v109: puzzles.js +2
 
 var PRECACHE = [
   './',
@@ -195,7 +195,6 @@ var PRECACHE = [
   'games/animal-chess.html',
   'games/animal-feed.html',
   'games/talking-cat.html',
-  'vendor/cat3d.js',
   'games/animals-learn.html',
   'games/animals-mom.html',
   'games/big-small.html',
@@ -237,31 +236,6 @@ var PRECACHE = [
   'games/img/talking-cat-180.png',
   'games/img/talking-cat-192.png',
   'games/img/talking-cat-512.png',
-  'games/img/cat-icons/feed.png',
-  'games/img/cat-icons/bath.png',
-  'games/img/cat-icons/talk.png',
-  'games/img/cat-icons/play.png',
-  'games/img/cat-icons/pet.png',
-  'games/img/cat-icons/sleep.png',
-  'games/img/cat-icons/fish.png',
-  'games/img/cat-icons/milk.png',
-  'games/img/cat-icons/cookie.png',
-  'games/img/cat-icons/replay.png',
-  'games/img/cat-icons/stop.png',
-  'games/img/cat-icons/energy.png',
-  'games/img/cat-icons/lock.png',
-  'games/img/cat-icons/cat.png',
-  'games/img/cat-icons/toothbrush.png',
-  'games/img/cat-icons/toothpaste.svg',
-  'games/img/cat-icons/mirror.png',
-  'games/img/cat-icons/towel.svg',
-  'games/img/cat-icons/water.png',
-  'games/img/cat-icons/meal.png',
-  'games/img/cat-icons/cup.png',
-  'games/img/cat-icons/napkin.svg',
-  'games/img/cat-icons/toilet.png',
-  'games/img/cat-icons/paper.png',
-  'games/img/cat-icons/basket.png',
   'games/klondike.html',
   'games/links.html',
   'games/logic-clues.html',
